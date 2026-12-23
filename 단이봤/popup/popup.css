@@ -1,0 +1,455 @@
+:root {
+  --accent: #f97316;
+  --accent-hover: #ea6a0a;
+  --accent-soft: #fff4ec;
+  --bg: #f6f6f7;
+  --surface: #ffffff;
+  --border: #ececee;
+  --text: #18181b;
+  --text-sub: #52525b;
+  --text-mute: #8b8b94;
+  --track: #d4d4d8;
+  --field: #f4f4f5;
+  --danger: #dc2626;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent-soft: #2a1b11;
+    --bg: #111113;
+    --surface: #1b1b1f;
+    --border: #2b2b31;
+    --text: #f4f4f5;
+    --text-sub: #b4b4bc;
+    --text-mute: #82828c;
+    --track: #3f3f46;
+    --field: #26262b;
+    --danger: #f87171;
+  }
+}
+
+html {
+  font-size: 60%;
+  width: 34rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic",
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.popupWrap {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 56rem;
+  overflow-y: auto;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 1.4rem;
+  padding: 1.4rem 1.6rem;
+  border: 1px solid var(--border);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-sub);
+}
+
+.hint {
+  margin: 0.8rem 0 0;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  color: var(--text-mute);
+}
+
+.modal {
+  padding: 0.9rem 1rem;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--text-mute);
+  background: transparent;
+  border-radius: 1.2rem;
+  border: 1px dashed var(--border);
+}
+.modal.show {
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+}
+
+.switchContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.switchContainer.sub {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* 스위치 */
+.switch {
+  width: 4.6rem;
+  height: 2.6rem;
+  display: block;
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 2rem;
+  background-color: var(--track);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.switch .toggleButton {
+  width: 2.1rem;
+  height: 2.1rem;
+  position: absolute;
+  top: 50%;
+  left: 0.25rem;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  background: #fff;
+  transition: left 0.2s ease;
+}
+
+.switch.active,
+.switch.actived-already {
+  background-color: var(--accent);
+}
+
+.switch.actived-already,
+.switch.actived-already .toggleButton {
+  transition: none;
+}
+
+.switch.active .toggleButton,
+.switch.actived-already .toggleButton {
+  left: calc(100% - 2.35rem);
+}
+
+/* 하위 옵션용 작은 스위치 */
+.switch.small {
+  width: 3.8rem;
+  height: 2.2rem;
+}
+
+.switch.small .toggleButton {
+  width: 1.7rem;
+  height: 1.7rem;
+  left: 0.25rem;
+}
+
+.switch.small.active .toggleButton,
+.switch.small.actived-already .toggleButton {
+  left: calc(100% - 1.95rem);
+}
+
+/* ===== 카페 등록 ===== */
+
+.addCafeRow {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cafeUrlInput {
+  flex: 1;
+  min-width: 0;
+  height: 3.2rem;
+  padding: 0 1.1rem;
+  border: 1px solid transparent;
+  border-radius: 1rem;
+  font-size: 1.25rem;
+  outline: none;
+  background: var(--field);
+  color: var(--text);
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.cafeUrlInput::placeholder,
+.memberNickInput::placeholder {
+  color: var(--text-mute);
+}
+
+.cafeUrlInput:focus,
+.memberNickInput:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.addCafeBtn {
+  flex-shrink: 0;
+  height: 3.2rem;
+  padding: 0 1.4rem;
+  border: none;
+  border-radius: 1rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.addCafeBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.addCafeBtn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.addCafeError {
+  margin: 0.5rem 0 0;
+  min-height: 1.4rem;
+  font-size: 1.1rem;
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.cafeList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 0.6rem;
+}
+
+.emptyHint {
+  margin: 0;
+  padding: 1.2rem 0.5rem;
+  text-align: center;
+  font-size: 1.15rem;
+  color: var(--text-mute);
+}
+
+.cafeItem {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 1.2rem;
+  padding: 1rem 1.2rem;
+}
+
+.cafeItemHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.cafeItemActions {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.refreshCafeBtn {
+  border: none;
+  background: transparent;
+  color: var(--text-mute);
+  font-size: 1.4rem;
+  cursor: pointer;
+  padding: 0.3rem 0.5rem;
+  line-height: 1;
+  border-radius: 0.6rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.refreshCafeBtn:hover:not(:disabled) {
+  background: var(--field);
+  color: var(--text);
+}
+
+.refreshCafeBtn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.refreshCafeBtn.spinning {
+  animation: ncm-spin 0.7s linear infinite;
+}
+
+@keyframes ncm-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cafeName {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.removeCafeBtn {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-mute);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.6rem;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.removeCafeBtn:hover {
+  color: var(--danger);
+  background: var(--field);
+}
+
+.cafeItemBody {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.markTypeToggle {
+  display: flex;
+  gap: 0.3rem;
+  background: var(--field);
+  border-radius: 1rem;
+  padding: 0.25rem;
+}
+
+.markTypeBtn {
+  border: none;
+  background: transparent;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.markTypeBtn.selected {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.cafeEmojiWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cafeEmojiWrap.disabled {
+  opacity: 0.4;
+}
+
+.cafeEmojiLabel {
+  font-size: 1.05rem;
+  color: var(--text-sub);
+  font-weight: 500;
+}
+
+.cafeEmojiInput {
+  width: 3.4rem;
+  height: 2.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  text-align: center;
+  font-size: 1.3rem;
+  outline: none;
+  background: var(--field);
+  color: var(--text);
+}
+
+.cafeEmojiInput:focus {
+  border-color: var(--accent);
+}
+
+.cafeEmojiInput:disabled {
+  cursor: not-allowed;
+}
+
+/* ===== 닉네임 마커 ===== */
+.memberSection { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.memberTitle { font-size: 1.15rem; font-weight: 600; color: var(--text-sub); margin-bottom: 0.7rem; }
+.addMemberRow { display: flex; gap: 0.5rem; }
+.memberNickInput, .memberEmojiInput { border: 1px solid transparent; border-radius: 1rem; padding: 0.7rem 1rem; font-size: 1.3rem; background: var(--field); color: var(--text); min-width: 0; outline: none; transition: border-color 0.15s, background-color 0.15s; }
+.memberNickInput { flex: 1; }
+.memberEmojiInput { width: 5rem; text-align: center; }
+.addMemberBtn { border: 0; border-radius: 1rem; padding: 0.7rem 1.2rem; font-size: 1.25rem; font-weight: 600; color: #fff; background: var(--accent); cursor: pointer; transition: background-color 0.15s; }
+.addMemberBtn:hover { background: var(--accent-hover); }
+.memberList { margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.memberRow { display: flex; align-items: center; gap: 0.6rem; padding: 0.4rem 0.4rem 0.4rem 1rem; background: var(--field); border-radius: 1rem; }
+.memberRow .memberName { flex: 1; font-size: 1.3rem; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.memberRow .memberEmojiEdit { width: 5rem; text-align: center; border: 1px solid transparent; border-radius: 0.8rem; padding: 0.3rem; font-size: 1.3rem; background: var(--surface); color: var(--text); outline: none; }
+.memberRow .memberEmojiEdit:focus { border-color: var(--accent); }
+.memberRow .removeMemberBtn { border: 0; background: transparent; color: var(--text-mute); font-size: 1.3rem; cursor: pointer; padding: 0.2rem 0.6rem; border-radius: 0.6rem; }
+.memberRow .removeMemberBtn:hover { color: var(--danger); }
+.memberEmpty { font-size: 1.15rem; color: var(--text-mute); }
+
+/* ===== 북마크 목록 ===== */
+.bookmarkList { margin-top: 0.8rem; max-height: 22rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.4rem; }
+.bookmarkRow { display: flex; align-items: center; gap: 0.6rem; padding: 0.6rem 0.6rem 0.6rem 1rem; background: var(--field); border-radius: 1rem; }
+.bookmarkRow a { flex: 1; min-width: 0; font-size: 1.25rem; color: var(--text); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bookmarkRow a:hover { color: var(--accent); }
+.bookmarkRow .bookmarkCafe { font-size: 1.05rem; color: var(--text-mute); flex: none; max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bookmarkRow .removeBookmarkBtn { border: 0; background: transparent; color: var(--text-mute); font-size: 1.3rem; cursor: pointer; flex: none; padding: 0.2rem 0.6rem; border-radius: 0.6rem; }
+.bookmarkRow .removeBookmarkBtn:hover { color: var(--danger); }
+
+/* ===== 표시 디자인 선택 ===== */
+.designPicker.sub { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.designLabel { font-size: 1.3rem; font-weight: 500; color: var(--text-sub); margin-bottom: 0.8rem; }
+.designOptions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+.designOption {
+  display: flex; flex-direction: column; align-items: stretch; gap: 0.6rem;
+  padding: 0.6rem 0.6rem 0.8rem; border: 1.5px solid var(--border); border-radius: 1.1rem;
+  background: var(--surface); cursor: pointer; font-family: inherit;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+.designOption:hover { border-color: var(--track); }
+.designOption.selected { border-color: var(--accent); background: var(--accent-soft); }
+.designName { font-size: 1.1rem; font-weight: 500; color: var(--text-sub); text-align: center; }
+.designOption.selected .designName { color: var(--accent); font-weight: 600; }
+
+.designPreview {
+  height: 3.6rem; border-radius: 0.8rem; background: var(--field);
+  display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0 0.8rem;
+}
+.pvLine { flex: 1; height: 0.5rem; border-radius: 0.3rem; background: var(--track); opacity: 0.7; }
+.pvPhotos { display: flex; flex: none; }
+.pvPhotos i { width: 1.7rem; height: 1.7rem; border-radius: 50%; border: 2px solid var(--field); }
+.pvPhotos i:nth-child(1) { background: linear-gradient(135deg, #fdba74, #fb923c); }
+.pvPhotos i:nth-child(2) { background: linear-gradient(135deg, #c4b5fd, #a78bfa); margin-left: -0.6rem; }
+.pvCheck { width: 1.8rem; height: 1.8rem; flex: none; }
+.designPreview.pvBg { background: #fff1e3; }
+@media (prefers-color-scheme: dark) { .designPreview.pvBg { background: rgba(249, 115, 22, 0.2); } }

@@ -1,0 +1,356 @@
+/* Naver Cafe's React UI (/f-e/).
+ * Keep this separate from the classic skin: most of these class names are
+ * shared words such as .article and .Pagination.  data-cafe-fe prevents the
+ * overrides from leaking into legacy cafe pages and frames. */
+
+html[data-dark="true"][data-cafe-fe="true"] {
+  color-scheme: dark;
+  --cafe-dark-bg: #1e1f21;
+  --cafe-dark-panel: #292a2d;
+  --cafe-dark-notice: #292a2d;
+  --cafe-dark-hover: #333333;
+  --cafe-dark-border: #333333;
+  --cafe-dark-text: #d9d9d9;
+  --cafe-dark-muted: #a8a8a8;
+  --cafe-dark-accent: #2bd66f;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] body,
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_CafeLayout__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_wrap__"] {
+  background: var(--cafe-dark-bg) !important;
+  color: var(--cafe-dark-text) !important;
+}
+
+/* Header, sidebar and main content panels */
+html[data-dark="true"][data-cafe-fe="true"] .Gnb,
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_container__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_aside__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_wrap__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_info__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_menu__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_footer__"] {
+  background-color: var(--cafe-dark-bg) !important;
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .Gnb,
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_info__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_menu__"],
+html[data-dark="true"][data-cafe-fe="true"] #cafe_content,
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_footer__"] {
+  border-color: var(--cafe-dark-border) !important;
+}
+
+/* Match the classic dark skin: the board itself blends into the page rather
+ * than looking like a large grey card. */
+html[data-dark="true"][data-cafe-fe="true"] #cafe_content {
+  background-color: var(--cafe-dark-bg) !important;
+  border-color: var(--cafe-dark-border) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_container__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Layout_aside__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_wrap__"],
+html[data-dark="true"][data-cafe-fe="true"] .Gnb {
+  background-color: var(--cafe-dark-bg) !important;
+}
+
+/* Text and icon colours.  SVG controls use currentColor. */
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  .gnb_link,
+  .sub-tit-color,
+  .BoardHeader,
+  .BoardTopOption,
+  .article-table,
+  .article,
+  .board_name,
+  .nickname,
+  .Pagination,
+  .SearchBox,
+  [class^="Sidebar_"]
+) {
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  .td_normal,
+  .date,
+  .count,
+  .total,
+  .label,
+  [class*="_desc__"],
+  [class*="_date__"],
+  [class*="_count__"]
+) {
+  color: var(--cafe-dark-muted) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] svg {
+  color: inherit;
+}
+
+/* Board list */
+html[data-dark="true"][data-cafe-fe="true"] .article-board {
+  border-top-color: #777 !important;
+  border-right-color: transparent !important;
+  border-bottom-color: var(--cafe-dark-border) !important;
+  border-left-color: transparent !important;
+}
+
+/* /f-e/ board card variants:
+ * I = album, C = card/feed, M = video album. */
+html[data-dark="true"][data-cafe-fe="true"] .article-album-view .tit_area > a.tit,
+html[data-dark="true"][data-cafe-fe="true"] .article-card-view .tit_area > a.tit {
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table :is(th, td),
+html[data-dark="true"][data-cafe-fe="true"] .article-table tr {
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table thead {
+  background-color: var(--cafe-dark-notice) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table thead th {
+  border-top: 0 !important;
+  border-bottom: 1px solid #777 !important;
+  background-color: var(--cafe-dark-panel) !important;
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table .board-notice {
+  background-color: var(--cafe-dark-notice) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table tbody tr:not(.board-notice) {
+  background-color: transparent !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table .board-notice td {
+  background-color: var(--cafe-dark-notice) !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table tbody tr:not(.board-notice) td {
+  background-color: transparent !important;
+  border-bottom: 1px solid #333 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .article-table tbody tr:hover {
+  background-color: var(--cafe-dark-hover) !important;
+}
+
+/* Gallery/feed cards use CSS-module title/subject class names instead of the
+ * .article link used by the table view.  Naver changes the generated suffix,
+ * so match the stable part of the module class and let nested text inherit. */
+html[data-dark="true"][data-cafe-fe="true"] #cafe_content :is(
+  [class*="_title__"],
+  [class*="_subject__"]
+) {
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] #cafe_content :is(
+  [class*="_title__"],
+  [class*="_subject__"]
+) :is(a, span, strong) {
+  color: inherit !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(.cmt, .board-tag-txt, .new, .aside-new),
+html[data-dark="true"][data-cafe-fe="true"] .board-notice .article {
+  color: #ff4e59 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] .board-notice .board-tag-txt {
+  border: 1px solid #463737 !important;
+  background-color: #554a4b !important;
+  color: #ff4e59 !important;
+}
+
+/* Classic dark-mode button treatment, mapped to the React sidebar. */
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_btn__"] [class^="Sidebar_btn__"] {
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  background-color: #5a5a5a !important;
+  color: #fff !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_btn_talk__"] [class^="Sidebar_btn_talk__"] {
+  border: 1px solid #acacac !important;
+  background-color: #1e1f21 !important;
+  color: #d9d9d9 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_btn__"] [class^="Sidebar_btn__"]:hover {
+  background-color: #666 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_btn_talk__"] [class^="Sidebar_btn_talk__"]:hover {
+  background-color: #292a2d !important;
+}
+
+/* Controls, menus, popovers and search fields */
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  button,
+  input,
+  select,
+  textarea,
+  [role="menu"],
+  [role="listbox"],
+  [class*="Layer_"],
+  [class*="Popover_"],
+  [class*="Dropdown_"]
+) {
+  border-color: var(--cafe-dark-border) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea,
+  .search_box,
+  .search_input_area
+) {
+  background-color: var(--cafe-dark-panel) !important;
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] input::placeholder,
+html[data-dark="true"][data-cafe-fe="true"] textarea::placeholder {
+  color: #858b94 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  [role="menuitem"],
+  [role="option"],
+  [class^="Sidebar_btn_"],
+  .Pagination button
+):hover {
+  background-color: var(--cafe-dark-hover) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  [aria-selected="true"],
+  [aria-pressed="true"],
+  .Pagination .on
+) {
+  color: var(--cafe-dark-accent) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] a:focus-visible,
+html[data-dark="true"][data-cafe-fe="true"] button:focus-visible,
+html[data-dark="true"][data-cafe-fe="true"] input:focus-visible {
+  outline-color: var(--cafe-dark-accent) !important;
+}
+
+/* Keep these last so the generic hover rules above cannot recolour the two
+ * primary cafe buttons.  Naver has shipped both nested and multi-class forms. */
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  [class^="Sidebar_aside_btn__"] [class^="Sidebar_btn__"],
+  [class^="Sidebar_aside_btn__"][class*="Sidebar_btn__"]
+) {
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  background-color: #5a5a5a !important;
+  color: #fff !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  [class^="Sidebar_aside_btn_talk__"] [class^="Sidebar_btn_talk__"],
+  [class^="Sidebar_aside_btn_talk__"][class*="Sidebar_btn_talk__"]
+) {
+  border: 1px solid #acacac !important;
+  background-color: #1e1f21 !important;
+  color: #d9d9d9 !important;
+}
+
+/* Preserve the cafe skin's sidebar accents on the default /f-e/ cafe page.
+ * The generic dark panel rules above used to flatten these into grey cards. */
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_info_tab__"] {
+  border-top-color: var(--cafe-skin-border-color) !important;
+  border-bottom: 1px solid #d9d9d9 !important;
+  background-color: transparent !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_btn_tab__"] {
+  background-color: transparent !important;
+  color: var(--cafe-dark-muted) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_item__"]:first-child > [class^="Sidebar_btn_tab__"],
+html[data-dark="true"][data-cafe-fe="true"] [class*="Sidebar_isSelected__"] {
+  color: var(--cafe-dark-accent) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_info_cafe_data__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_menu_list__"] {
+  border-top-color: #d9d9d9 !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_menu_group__"] {
+  border-top-color: var(--cafe-skin-border-color) !important;
+  border-bottom: 1px solid #d9d9d9 !important;
+  background: transparent !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_group_name__"],
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_btn_group__"] {
+  background: transparent !important;
+  color: var(--cafe-dark-text) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] [class^="Sidebar_aside_menu__"] {
+  border-bottom-color: #d9d9d9 !important;
+}
+
+/* Classic gallery/feed layouts can be rendered without the .skin-1080
+ * wrapper.  Keep this rule in the last dark-mode stylesheet so cafe skin
+ * link colours cannot turn the card titles black again. */
+html[data-dark="true"] :is(
+  .article-album,
+  .article-movie-album,
+  .article-album-sub,
+  .article-album-movie-sub,
+  .article-memo
+) :is(.tit, .title, .tit_txt, .tit-box),
+html[data-dark="true"] :is(
+  .article-album,
+  .article-movie-album,
+  .article-album-sub,
+  .article-album-movie-sub,
+  .article-memo
+) :is(.tit, .title, .tit_txt, .tit-box) :is(a, span, strong) {
+  color: #d9d9d9 !important;
+}
+
+/* Article view: board name above the title, and the bottom bar
+ * (like / comment / share / report) kept the cafe's default black text. */
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  .ArticleTitle .link_board,
+  .ArticleTitle .link_board *,
+  .ArticleTitle .board_name,
+  .ArticleTitle .board_name *
+) {
+  color: var(--cafe-dark-muted) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  .ArticleBottomBtns,
+  .ReactionLikeIt,
+  .ReactionLikeIt .like_article
+) :is(a, button, span, em, strong, i, label) {
+  color: var(--cafe-dark-muted) !important;
+}
+
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  .ArticleBottomBtns,
+  .ReactionLikeIt
+) :is(a, button):hover,
+html[data-dark="true"][data-cafe-fe="true"] :is(
+  .ArticleBottomBtns,
+  .ReactionLikeIt
+) :is(a, button):hover :is(span, em, strong, i) {
+  color: var(--cafe-dark-text) !important;
+}

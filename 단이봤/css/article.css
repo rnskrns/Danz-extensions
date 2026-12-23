@@ -1,0 +1,52 @@
+.ArticleTitle:has(> #nm-bookmark-button), .article_title:has(> #nm-bookmark-button) { position: relative; padding-right: 110px; }
+#nm-bookmark-button { display: inline-flex; align-items: center; gap: 4px; position: absolute; top: 24px; right: 0; margin: 0; padding: 5px 9px; border: 1px solid #ccc; border-radius: 4px; background: transparent; color: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
+#nm-bookmark-button[aria-pressed="true"] { color: #03a652; border-color: #03a652; }
+.nm-saved-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+.nm-saved-table th { height: 38px; border-top: 1px solid #555; border-bottom: 1px solid #eee; font-weight: normal; text-align: center; }
+.nm-saved-table td { height: 37px; padding: 0 5px; border-bottom: 1px solid #eee; }
+.nm-saved-table .nm-check { width: 30px; text-align: center; }
+.nm-saved-table .nm-number { width: 56px; color: #888; text-align: center; }
+.nm-saved-table .nm-date { width: 102px; text-align: center; }
+.nm-saved-table .nm-views { width: 48px; text-align: center; }
+.nm-saved-table a { color: inherit; text-decoration: none; }
+.nm-saved-table a:hover { text-decoration: underline; }
+.nm-saved-table .nm-empty { height: 70px; text-align: center; color: #888; }
+.nm-saved-actions { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+.nm-saved-actions label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.nm-saved-actions button { padding: 8px 17px; border: 0; border-radius: 7px; background: #f0f2f5; color: inherit; font-weight: bold; cursor: pointer; }
+.nm-saved-pages { display: flex; justify-content: center; gap: 7px; padding: 5px 0 15px; }
+.nm-saved-pages button { min-width: 26px; padding: 5px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.nm-saved-pages button[aria-current="page"] { background: #edf1f5; border-radius: 4px; font-weight: bold; }
+#nm-bookmark-button svg { flex: none; display: block; }
+
+/* 읽은 글 제목 회색 */
+a.ncm-read-article, a.ncm-read-article:visited,
+a.ncm-read-article *, a.ncm-read-article:visited * { color: #999 !important; }
+
+/* ===== 다크모드 ===== */
+html[data-dark="true"] a.ncm-read-article, html[data-dark="true"] a.ncm-read-article:visited,
+html[data-dark="true"] a.ncm-read-article *, html[data-dark="true"] a.ncm-read-article:visited * { color: #62676d !important; }
+html[data-dark="true"] #nm-bookmark-button { border-color: #555; color: #d9d9d9; }
+html[data-dark="true"] #nm-bookmark-button[aria-pressed="true"] { color: #2bd66f; border-color: #2bd66f; }
+html[data-dark="true"] .nm-saved-table th { border-top-color: #777; border-bottom-color: #333; }
+html[data-dark="true"] .nm-saved-table td { border-bottom-color: #333; }
+html[data-dark="true"] .nm-saved-table .nm-number, html[data-dark="true"] .nm-saved-table .nm-empty { color: #a8a8a8; }
+html[data-dark="true"] .nm-saved-actions button { background: #333; color: #d9d9d9; }
+html[data-dark="true"] .nm-saved-pages button[aria-current="page"] { background: #333; }
+
+/* ===== 프로필 '저장한 글' 버튼 + 팝업 ===== */
+#nm-saved-open-button { position: absolute; top: 14px; right: 16px; z-index: 5; display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 6px 11px; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #333; font-size: 13px; line-height: 1.2; white-space: nowrap; cursor: pointer; }
+#nm-saved-open-button:hover { color: #03a652; border-color: #03a652; }
+#nm-saved-open-button svg { flex: none; display: block; }
+#nm-saved-open-button.nm-floating { position: fixed; top: 76px; right: 24px; z-index: 2147483000; }
+#nm-saved-modal { position: fixed; inset: 0; z-index: 2147483600; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .45); }
+#nm-saved-modal .nm-modal-dialog { display: flex; flex-direction: column; width: min(720px, 92vw); max-height: 82vh; border-radius: 12px; background: #fff; color: #222; box-shadow: 0 12px 40px rgba(0, 0, 0, .3); overflow: hidden; }
+#nm-saved-modal .nm-modal-header { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 12px; }
+#nm-saved-modal .nm-modal-header h2 { margin: 0; font-size: 17px; font-weight: bold; color: inherit; }
+#nm-saved-modal .nm-modal-close { border: 0; background: transparent; color: #888; font-size: 26px; line-height: 1; cursor: pointer; }
+#nm-saved-modal .nm-modal-close:hover { color: #222; }
+#nm-saved-modal .nm-modal-body { flex: 1 1 auto; overflow-y: auto; padding: 0 20px 4px; }
+html[data-dark="true"] #nm-saved-open-button { background: #1e1e1e; border-color: #555; color: #d9d9d9; }
+html[data-dark="true"] #nm-saved-open-button:hover { color: #2bd66f; border-color: #2bd66f; }
+html[data-dark="true"] #nm-saved-modal .nm-modal-dialog { background: #1e1e1e; color: #d9d9d9; }
+html[data-dark="true"] #nm-saved-modal .nm-modal-close:hover { color: #fff; }
